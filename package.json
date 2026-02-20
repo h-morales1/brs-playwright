@@ -1,0 +1,42 @@
+{
+  "name": "brs-playwright",
+  "version": "0.1.0",
+  "description": "E2E testing framework for Roku channels via brs-desktop simulator",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./jest": {
+      "types": "./dist/jest/setup.d.ts",
+      "default": "./dist/jest/setup.js"
+    },
+    "./jest/preset": {
+      "types": "./dist/jest/preset.d.ts",
+      "default": "./dist/jest/preset.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "node --experimental-vm-modules node_modules/.bin/jest --testPathIgnorePatterns=integration",
+    "test:integration": "node --experimental-vm-modules node_modules/.bin/jest --testPathPattern=integration"
+  },
+  "dependencies": {
+    "form-data": "^4.0.1",
+    "pixelmatch": "^6.0.0",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "@jest/globals": "^29.7.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.0.0",
+    "@types/pngjs": "^6.0.5",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.0",
+    "typescript": "^5.7.0"
+  }
+}
